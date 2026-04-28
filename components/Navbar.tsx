@@ -1,8 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { useLeadCapture } from "./LeadCaptureProvider";
 
 export default function Navbar() {
+  const { openLeadCapture } = useLeadCapture();
+
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-[rgba(122,219,192,0.18)] bg-[rgba(2,10,9,0.78)] backdrop-blur-[14px]">
       <div className="container flex h-[74px] items-center justify-between">
@@ -17,6 +20,7 @@ export default function Navbar() {
         <button
           aria-label="Request early access"
           className="btn-primary px-5 py-2.5 text-[11px]"
+          onClick={openLeadCapture}
         >
           Request early access
         </button>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { LeadCaptureProvider } from "@/components/LeadCaptureProvider";
 import "./globals.css";
 
 const bebas = Bebas_Neue({
@@ -33,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${bebas.variable} ${dmSans.variable} ${jetBrains.variable}`}>
-        {children}
+        <LeadCaptureProvider>{children}</LeadCaptureProvider>
       </body>
     </html>
   );

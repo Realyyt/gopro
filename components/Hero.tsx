@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import { useLeadCapture } from "./LeadCaptureProvider";
 import { useReveal } from "./useReveal";
 
 export default function Hero() {
   const { ref, visible } = useReveal();
+  const { openLeadCapture } = useLeadCapture();
 
   return (
     <section
@@ -48,10 +50,10 @@ export default function Hero() {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <button aria-label="Request early access" className="btn-primary">
+          <button aria-label="Request early access" className="btn-primary" onClick={openLeadCapture}>
             Request Early Access
           </button>
-          <button aria-label="See pathway details" className="btn-secondary">
+          <button aria-label="See pathway details" className="btn-secondary" onClick={openLeadCapture}>
             Explore Pathway
           </button>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLeadCapture } from "./LeadCaptureProvider";
 import { useReveal } from "./useReveal";
 
 const tiers = [
@@ -43,6 +44,7 @@ const tiers = [
 
 export default function JoinTheCircle() {
   const { ref, visible } = useReveal();
+  const { openLeadCapture } = useLeadCapture();
 
   return (
     <section ref={ref} className="section-space bg-[#09100f]">
@@ -92,7 +94,11 @@ export default function JoinTheCircle() {
                   </li>
                 ))}
               </ul>
-              <button aria-label={tier.cta} className="btn-primary mt-7 w-full">
+              <button
+                aria-label={tier.cta}
+                className="btn-primary mt-7 w-full"
+                onClick={openLeadCapture}
+              >
                 {tier.cta}
               </button>
               {tier.footer ? (
