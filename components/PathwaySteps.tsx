@@ -63,7 +63,7 @@ export default function PathwaySteps() {
               src="/image2.png"
               alt="Player journey visual"
               fill
-              className="object-cover object-center"
+              className="object-cover object-[center_18%]"
             />
             <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,rgba(5,16,13,0)_0%,rgba(5,16,13,0.86)_60%,rgba(5,16,13,0.97)_100%)] px-6 pb-6 pt-14 md:px-9 md:pb-8">
               <p className="font-display text-sm uppercase tracking-[0.18em] text-[var(--teal-glow-60)] md:text-base">
