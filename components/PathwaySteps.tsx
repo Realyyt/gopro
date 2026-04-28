@@ -45,35 +45,39 @@ export default function PathwaySteps() {
             YOUR JOURNEY TO PRO STARTS HERE.
           </p>
         </div>
-        <div className="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-start">
-          <div>
-            <div className="relative h-[320px] w-full overflow-hidden rounded-2xl bg-[rgba(9,25,20,0.6)] md:h-[420px]">
-              <Image
-                src="/image2.png"
-                alt="Player journey visual"
-                fill
-                className="object-cover object-center"
-              />
+        <div>
+          <p className="section-kicker text-[var(--brand-teal-soft)]">PLAYER JOURNEY</p>
+          <h2 className="section-title max-w-5xl text-left normal-case leading-tight text-[#e8fff6] md:text-[56px]">
+            4 Step Pathway to Your First Professional Trial Opportunity:
+          </h2>
+          <p className="mt-4 max-w-5xl text-base leading-8 text-[#cbf4e4] md:text-lg">
+            A structured pathway designed to help promising players get prepared, discovered, and
+            signed in professional clubs and academies, aligned with global transfer windows.
+          </p>
+        </div>
+
+        <div className="relative mt-8 overflow-hidden rounded-[30px] border border-[rgba(157,255,217,0.42)] bg-[rgba(7,22,18,0.72)] shadow-[0_26px_70px_rgba(63,255,196,0.2)]">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(120,255,212,0.2),transparent_42%),radial-gradient(circle_at_90%_82%,rgba(141,255,210,0.18),transparent_44%)]" />
+          <div className="relative h-[380px] w-full md:h-[640px]">
+            <Image
+              src="/image2.png"
+              alt="Player journey visual"
+              fill
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,rgba(5,16,13,0)_0%,rgba(5,16,13,0.86)_60%,rgba(5,16,13,0.97)_100%)] px-6 pb-6 pt-14 md:px-9 md:pb-8">
+              <p className="font-display text-sm uppercase tracking-[0.18em] text-[var(--teal-glow-60)] md:text-base">
+                Summer Transfer Window
+              </p>
+              <p className="mt-1 text-sm text-[#d8ffee] md:text-base">
+                Opens: June 15, 2026 <span className="mx-2 text-[var(--brand-teal-soft)]">|</span>{" "}
+                Closes: August 31, 2026
+              </p>
             </div>
-            <div className="mt-4 rounded-2xl bg-[rgba(156,247,59,0.12)] px-6 py-5 text-left text-sm shadow-[0_14px_28px_rgba(0,0,0,0.24)] md:text-base">
-              <p className="text-[var(--text-high)]">Summer Transfer Window:</p>
-              <p className="text-[var(--brand-teal-soft)]">Opens: June 15, 2026</p>
-              <p className="text-[var(--brand-teal-soft)]">Closes August 31, 2026</p>
-            </div>
-          </div>
-          <div>
-            <p className="section-kicker text-[var(--brand-teal-soft)]">PLAYER JOURNEY</p>
-            <h2 className="section-title max-w-4xl text-left normal-case leading-tight text-[#e8fff6] md:text-[56px]">
-              4 Step Pathway to Your First Professional Trial Opportunity:
-            </h2>
-            <p className="mt-4 max-w-4xl text-base leading-8 text-[#cbf4e4] md:text-lg">
-              A structured pathway designed to help promising players get prepared, discovered,
-              and signed in professional clubs and academies, aligned with global transfer
-              windows.
-            </p>
           </div>
         </div>
-        <p className="mt-6 max-w-4xl text-sm uppercase tracking-[0.12em] text-[var(--brand-teal-soft)] md:text-base">
+
+        <p className="mt-7 max-w-5xl text-sm uppercase tracking-[0.12em] text-[var(--brand-teal-soft)] md:text-base">
           DEVELOP YOUR GAME → UPLOAD YOUR HIGHLIGHTS → GET DISCOVERED GLOBALLY → OPPORTUNITIES
           OPEN DOORS
         </p>
