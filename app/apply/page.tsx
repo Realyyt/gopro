@@ -86,13 +86,25 @@ export default function ApplyPage() {
       });
 
       if (!response.ok) {
-        throw new Error("Submission failed");
+        let message = "Could not submit right now. Please try again.";
+        try {
+          const errorData = (await response.json()) as { errors?: Array<{ message?: string }> };
+          const firstError = errorData?.errors?.[0]?.message;
+          if (firstError) {
+            message = firstError;
+          }
+        } catch {
+          // Keep fallback message when response body isn't JSON.
+        }
+        throw new Error(message);
       }
 
       form.reset();
       setIsSuccess(true);
-    } catch {
-      setSubmitError("Could not submit right now. Please try again.");
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Could not submit right now. Please try again.";
+      setSubmitError(message);
     } finally {
       setIsSubmitting(false);
     }
@@ -141,7 +153,15 @@ export default function ApplyPage() {
                 <input required name="full_name" placeholder="Full Name" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
                 <input required type="email" name="email" placeholder="Email Address" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
                 <input required name="phone" placeholder="Phone Number (WhatsApp preferred)" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
-                <input required type="date" name="date_of_birth" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
+                <label className="block text-sm text-[var(--text-mid)]">
+                  DOB
+                  <input
+                    required
+                    type="date"
+                    name="date_of_birth"
+                    className="mt-2 w-full rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3"
+                  />
+                </label>
                 <input required name="nationality" placeholder="Nationality" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
                 <input required name="current_location" placeholder="Current Location (City, Country)" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
               </div>
@@ -188,62 +208,116 @@ export default function ApplyPage() {
             <div data-step={4} className={`${currentStep === 4 ? "glass-panel rounded-2xl p-6" : "hidden"}`}>
               <h2 className="section-kicker">Section 4: Highlights &amp; Media</h2>
               <div className="mt-4 space-y-4">
-                <label className="block text-sm text-[var(--text-mid)]">
-                  Upload Highlight Video (Required)
-                  <input required type="file" name="highlight_video" className="mt-2 block w-full rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
-                </label>
-                <input required name="video_link" placeholder="Video Link (YouTube / Drive alternative)" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
+                <input
+                  required
+                  name="video_link"
+                  placeholder="Highlight Video Link (YouTube / Drive) - Required"
+                  className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3"
+                />
                 <input name="full_match_footage" placeholder="Optional: Full Match Footage" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
                 <p className="text-sm text-[var(--text-mid)]">Clear, recent footage increases your chances of selection.</p>
               </div>
             </div>
 
-            <div data-step={5} className={`${currentStep === 5 ? "glass-panel rounded-2xl p-6" : "hidden"}`}>
+            <div data-step={5} className={`${currentStep === 5 ? "glass-panel rounded-2xl p-5 md:p-6" : "hidden"}`}>
               <h2 className="section-kicker">Section 5: Representation &amp; Eligibility</h2>
               <div className="mt-4 space-y-4">
-                <select required name="under_contract" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3">
-                  <option value="">Are you currently under contract with a club?</option>
-                  <option>Yes</option>
-                  <option>No</option>
-                </select>
+                <label className="block space-y-2">
+                  <span className="block text-sm leading-relaxed text-[var(--text-mid)]">
+                    Are you currently under contract with a club?
+                  </span>
+                  <select
+                    required
+                    name="under_contract"
+                    className="w-full min-w-0 rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3.5 text-sm md:text-base"
+                  >
+                    <option value="">Select one</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                  </select>
+                </label>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <input name="contract_club_name" placeholder="If yes: Club Name" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
-                  <input name="contract_end_date" placeholder="If yes: Contract End Date (if known)" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
+                  <input
+                    name="contract_club_name"
+                    placeholder="If yes: Club Name"
+                    className="w-full min-w-0 rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3"
+                  />
+                  <input
+                    name="contract_end_date"
+                    placeholder="If yes: Contract End Date (if known)"
+                    className="w-full min-w-0 rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3"
+                  />
                 </div>
-                <select required name="has_agent" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3">
-                  <option value="">Are you represented by an agent or agency?</option>
-                  <option>Yes</option>
-                  <option>No</option>
-                </select>
+                <label className="block space-y-2">
+                  <span className="block text-sm leading-relaxed text-[var(--text-mid)]">
+                    Are you represented by an agent or agency?
+                  </span>
+                  <select
+                    required
+                    name="has_agent"
+                    className="w-full min-w-0 rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3.5 text-sm md:text-base"
+                  >
+                    <option value="">Select one</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                  </select>
+                </label>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <input name="agent_name" placeholder="If yes: Agent/Agency Name" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
-                  <input name="agent_contact" placeholder="Contact Information (optional)" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
+                  <input
+                    name="agent_name"
+                    placeholder="If yes: Agent/Agency Name"
+                    className="w-full min-w-0 rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3"
+                  />
+                  <input
+                    name="agent_contact"
+                    placeholder="Contact Information (optional)"
+                    className="w-full min-w-0 rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3"
+                  />
                 </div>
-                <select required name="career_decision_maker" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3">
-                  <option value="">Who makes decisions regarding your football career?</option>
-                  <option>I decide independently</option>
-                  <option>My parent/guardian</option>
-                  <option>My agent/representative</option>
-                  <option>My club</option>
-                </select>
-                <select required name="available_for_trials" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3">
-                  <option value="">Are you available to participate in trials if selected?</option>
-                  <option>Yes</option>
-                  <option>No</option>
-                  <option>Depends on current commitments</option>
-                </select>
+                <label className="block space-y-2">
+                  <span className="block text-sm leading-relaxed text-[var(--text-mid)]">
+                    Who makes decisions regarding your football career?
+                  </span>
+                  <select
+                    required
+                    name="career_decision_maker"
+                    className="w-full min-w-0 rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3.5 text-sm md:text-base"
+                  >
+                    <option value="">Select one</option>
+                    <option>I decide independently</option>
+                    <option>My parent/guardian</option>
+                    <option>My agent/representative</option>
+                    <option>My club</option>
+                  </select>
+                </label>
+                <label className="block space-y-2">
+                  <span className="block text-sm leading-relaxed text-[var(--text-mid)]">
+                    Are you available to participate in trials or opportunities if selected?
+                  </span>
+                  <select
+                    required
+                    name="available_for_trials"
+                    className="w-full min-w-0 rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3.5 text-sm md:text-base"
+                  >
+                    <option value="">Select one</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                    <option>Depends on current commitments</option>
+                  </select>
+                </label>
                 <p className="text-sm text-[var(--text-mid)]">
                   Stratos respects all existing contracts and representations. Players under contract
                   or representation must have the appropriate consent before participating in
                   opportunities.
                 </p>
-                <label className="flex gap-3 text-[var(--text-mid)]">
+                <label className="flex items-start gap-3 text-[var(--text-mid)]">
                   <input
                     required
                     type="checkbox"
                     name="eligibility_confirmation"
+                    className="mt-1"
                   />
-                  <span>
+                  <span className="leading-relaxed break-words">
                     I confirm that the information provided is accurate and that I am eligible to
                     participate or will obtain necessary permissions.
                   </span>
