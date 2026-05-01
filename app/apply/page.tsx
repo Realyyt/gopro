@@ -403,21 +403,29 @@ export default function ApplyPage() {
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               {submitError ? <p className="text-sm text-[#ff8d8d]">{submitError}</p> : null}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3">
                 <button
                   type="button"
                   onClick={handleBack}
                   disabled={currentStep === 1}
-                  className="btn-secondary disabled:opacity-40"
+                  className="btn-secondary px-3 py-2 text-[10px] tracking-[0.08em] sm:px-[22px] sm:py-3 sm:text-xs sm:tracking-[0.12em] disabled:opacity-40"
                 >
                   Back
                 </button>
                 {currentStep < totalSteps ? (
-                  <button type="button" onClick={handleNext} className="btn-primary">
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    className="btn-primary px-3 py-2 text-[10px] tracking-[0.08em] sm:px-[22px] sm:py-3 sm:text-xs sm:tracking-[0.12em]"
+                  >
                     Next
                   </button>
                 ) : (
-                  <button type="submit" className="btn-primary" disabled={isSubmitting}>
+                  <button
+                    type="submit"
+                    className="btn-primary px-3 py-2 text-[10px] leading-tight tracking-[0.08em] whitespace-normal text-center sm:px-[22px] sm:py-3 sm:text-xs sm:tracking-[0.12em]"
+                    disabled={isSubmitting}
+                  >
                     {isSubmitting ? "Submitting..." : "Apply for Go PRO 2026"}
                   </button>
                 )}
