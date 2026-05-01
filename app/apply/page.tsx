@@ -374,11 +374,20 @@ export default function ApplyPage() {
             <div data-step={9} className={`${currentStep === 9 ? "glass-panel rounded-2xl p-6" : "hidden"}`}>
               <h2 className="section-kicker">Section 9: Support &amp; Sponsorship</h2>
               <div className="mt-4 space-y-4">
-                <select required name="needs_support" className="rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3">
-                  <option value="">Would you require financial support if selected?</option>
-                  <option>Yes</option>
-                  <option>No</option>
-                </select>
+                <label className="block space-y-2">
+                  <span className="block text-sm leading-relaxed text-[var(--text-mid)]">
+                    Would you require financial support if selected?
+                  </span>
+                  <select
+                    required
+                    name="needs_support"
+                    className="w-full min-w-0 rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3.5 text-sm md:text-base"
+                  >
+                    <option value="">Select one</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                  </select>
+                </label>
                 <textarea name="support_context" placeholder="Briefly explain your situation (Optional)" rows={3} className="w-full rounded-xl border border-[rgba(139,219,54,0.36)] bg-[rgba(5,18,15,0.9)] px-4 py-3" />
                 <p className="text-sm text-[var(--text-mid)]">Stratos supports exceptional players based on merit.</p>
               </div>
