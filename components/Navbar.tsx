@@ -19,10 +19,11 @@ export default function Navbar() {
         />
         <button
           aria-label="Request early access"
-          className="btn-primary px-5 py-2.5 text-[11px]"
+          className="btn-primary px-2.5 py-2 text-[9px] sm:px-5 sm:py-2.5 sm:text-[11px]"
           onClick={openLeadCapture}
         >
-          Request early access
+          <span className="sm:hidden">Early access</span>
+          <span className="hidden sm:inline">Request early access</span>
         </button>
       </div>
     </nav>
