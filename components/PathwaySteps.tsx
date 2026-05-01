@@ -5,26 +5,45 @@ import { useReveal } from "./useReveal";
 
 const phases = [
   {
-    label: "Phase 1: App",
-    title: "Phase 1: Position (Now – Pre-Summer)",
-    points: ["Build your player profile", "Upload highlights", "Get ranked and categorized"],
-    goal: "Be visible before summer window"
+    label: "Step 1",
+    title: "Assessment",
+    points: [
+      "Build your profile on Stratos platform",
+      "Upload highlights and other credentials",
+      "Pay EUR50 for assessment fee"
+    ],
+    goal: "We evaluate your readiness and potential for professional pathways"
   },
   {
-    label: "Phase 2: Exposure (Summer Window: June–September)",
-    title: "Phase 2: Exposure (Summer Window: June–September)",
+    label: "Step 2",
+    title: "Qualification",
     points: [
-      "Featured player placements",
-      "Scout discovery feed",
-      "Increased visibility across regions"
+      "Profile reviewed by Stratos + scouting network",
+      "Performance, consistency, and potential assessed",
+      "Shortlisting of qualified players"
     ],
-    goal: "Get seen when clubs are actively recruiting",
+    goal: "Selected players receive an official qualification status",
     active: true
   },
   {
-    label: "Phase 3: Reposition (Post-Summer)",
-    title: "Phase 3: Reposition (Post-Summer)",
-    points: ["Improve profile", "Add new performance data", "Optimize exposure"]
+    label: "Step 3",
+    title: "Invitation",
+    points: [
+      "Qualified players are matched with relevant clubs and academies",
+      "Invitation letters issued for trials, showcases, or direct opportunities",
+      "Pay EUR200 success-based access fee"
+    ],
+    goal: "You receive verified access to real opportunities"
+  },
+  {
+    label: "Step 4",
+    title: "Exposure & Trials",
+    points: [
+      "Participate in trials, showcases, or club evaluations",
+      "Gain direct visibility with coaches, scouts, and decision-makers",
+      "Potential pathway to signing or academy placement"
+    ],
+    goal: "Real-world opportunities to go PRO"
   }
 ];
 
@@ -38,8 +57,11 @@ export default function PathwaySteps() {
     >
       <div className={`container ${visible ? "animate-fade-up" : "opacity-0"}`}>
         <div className="mb-10 rounded-3xl border border-[rgba(166,255,216,0.34)] bg-[linear-gradient(90deg,rgba(111,255,203,0.18),rgba(91,238,186,0.24),rgba(111,255,203,0.18))] px-7 py-7 text-center md:px-10">
-          <p className="font-display text-xl uppercase tracking-[0.12em] text-[var(--overlay-white-92)] md:text-2xl">
+          <p className="font-display whitespace-nowrap text-[clamp(0.5rem,2.7vw,1.5rem)] uppercase tracking-[0.12em] text-[var(--overlay-white-92)] line-through">
             TRAIN. BELIEVE. GET SEEN. GET SIGNED.
+          </p>
+          <p className="mt-1 font-display text-xs uppercase tracking-[0.14em] text-[var(--teal-glow-60)] md:text-sm">
+            PREPARE. GET DISCOVERED. GET YOUR CHANCE.
           </p>
           <p className="mt-1 font-display text-xs uppercase tracking-[0.14em] text-[var(--teal-glow-60)] md:text-sm">
             YOUR JOURNEY TO PRO STARTS HERE.
@@ -48,11 +70,11 @@ export default function PathwaySteps() {
         <div>
           <p className="section-kicker text-[var(--brand-teal-soft)]">PLAYER JOURNEY</p>
           <h2 className="section-title max-w-5xl text-left normal-case leading-tight text-[#e8fff6] md:text-[56px]">
-            4 Step Pathway to Your First Professional Trial Opportunity:
+            4 Steps to Your First PRO Trial:
           </h2>
           <p className="mt-4 max-w-5xl text-base leading-8 text-[#cbf4e4] md:text-lg">
-            A structured pathway designed to help promising players get prepared, discovered, and
-            signed in professional clubs and academies, aligned with global transfer windows.
+            A structured pathway that helps players prepare, get discovered, and access real
+            opportunities with clubs, academies, and scouts.
           </p>
         </div>
 
@@ -78,10 +100,9 @@ export default function PathwaySteps() {
         </div>
 
         <p className="mt-7 max-w-5xl text-sm uppercase tracking-[0.12em] text-[var(--brand-teal-soft)] md:text-base">
-          DEVELOP YOUR GAME → UPLOAD YOUR HIGHLIGHTS → GET DISCOVERED GLOBALLY → OPPORTUNITIES
-          OPEN DOORS
+          PREPARE → GET DISCOVERED → GET YOUR CHANCE → TAKE YOUR SHOT
         </p>
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 lg:grid-cols-2 xl:grid-cols-4">
           {phases.map((phase, idx) => (
             <article
               key={phase.title}

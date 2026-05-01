@@ -16,7 +16,7 @@ export default function HomePage() {
       <ElitePath />
       <WhatIsStratos />
       <JoinTheCircle />
-    
+      <FAQ />
       <Footer />
     </main>
   );
