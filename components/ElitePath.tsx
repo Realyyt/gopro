@@ -5,9 +5,17 @@ import { useReveal } from "./useReveal";
 
 export default function ElitePath() {
   const { ref, visible } = useReveal();
-  const count15 = useCountUp(15, visible);
-  const count3 = useCountUp(3, visible);
-  const count100 = useCountUp(100, visible);
+  const countClubs = useCountUp(13, visible);
+  const countCoaches = useCountUp(21, visible);
+  const countPlayers = useCountUp(30, visible);
+  const countRegions = useCountUp(5, visible);
+
+  const stats = [
+    [`${countClubs}+`, "Partner clubs & academies"],
+    [`${countCoaches}+`, "Coaches, scouts and agents"],
+    [`${countPlayers}+`, "Limited access to players"],
+    [`${countRegions}+`, "Regions across 2 continents"]
+  ] as const;
 
   return (
     <section ref={ref} className="section-space relative overflow-hidden bg-[#07100e]">
@@ -21,28 +29,23 @@ export default function ElitePath() {
         }}
       />
       <div className={`container relative ${visible ? "animate-fade-up" : "opacity-0"}`}>
-        <p className="section-kicker">Elite Path, Early Access</p>
+        <p className="section-kicker">Elite Path — Early Access</p>
         <h2 className="section-title mt-2 normal-case leading-tight md:text-[66px]">
           Your talent deserves a platform.
         </h2>
         <p className="section-lead mt-4 max-w-3xl">
-          Stratos Football connects pro-level players directly to clubs, academies, scouts, and
-          fans who fund careers and not just watch them.
+          Stratos Football connects promising players directly to clubs, academies, scouts, and fans who
+          fund careers and not just watch them. Applying for “Go PRO” gives players early access.
         </p>
-        <p className="mt-4 text-xl italic text-[var(--brand-teal)]">Built for the Global South. Built for you.</p>
+        <p className="mt-5 max-w-3xl font-display text-base uppercase leading-snug tracking-[0.08em] text-[var(--brand-teal-soft)] md:text-lg">
+          Empowering Dreams from Streets to Stadiums. From Grassroots to Greatness.
+        </p>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            [`${count15}+`, "Partner scout/ club networks"],
-            [String(count3), "Continents targeted"],
-            ["$0", "Until you're funded"],
-            [`${count100}%`, "Milestone-verified payouts"]
-          ].map(([value, label], idx) => (
+          {stats.map(([value, label], idx) => (
             <div
               key={label}
-              className={`glass-panel rounded-2xl p-6 ${
-                visible ? "animate-fade-up" : ""
-              }`}
+              className={`glass-panel rounded-2xl p-6 ${visible ? "animate-fade-up" : ""}`}
               style={{ animationDelay: `${idx * 100}ms` }}
             >
               <p

@@ -52,19 +52,23 @@ export default function PathwaySteps() {
 
   return (
     <section
+      id="player-journey"
       ref={ref}
-      className="section-space bg-[radial-gradient(circle_at_12%_0%,rgba(152,255,213,0.14),transparent_36%),radial-gradient(circle_at_92%_20%,rgba(120,255,212,0.1),transparent_38%),#0b1613]"
+      className="scroll-mt-[90px] section-space bg-[radial-gradient(circle_at_12%_0%,rgba(152,255,213,0.14),transparent_36%),radial-gradient(circle_at_92%_20%,rgba(120,255,212,0.1),transparent_38%),#0b1613]"
     >
       <div className={`container ${visible ? "animate-fade-up" : "opacity-0"}`}>
         <div className="mb-10 rounded-3xl border border-[rgba(166,255,216,0.34)] bg-[linear-gradient(90deg,rgba(111,255,203,0.18),rgba(91,238,186,0.24),rgba(111,255,203,0.18))] px-7 py-7 text-center md:px-10">
-          <p className="font-display whitespace-nowrap text-[clamp(0.5rem,2.7vw,1.5rem)] uppercase tracking-[0.12em] text-[var(--overlay-white-92)] line-through">
-            TRAIN. BELIEVE. GET SEEN. GET SIGNED.
-          </p>
-          <p className="mt-1 font-display text-xs uppercase tracking-[0.14em] text-[var(--teal-glow-60)] md:text-sm">
+          <p className="font-display text-[clamp(0.875rem,3.4vw,1.75rem)] uppercase leading-tight tracking-[0.1em] text-[var(--overlay-white-92)]">
             PREPARE. GET DISCOVERED. GET YOUR CHANCE.
           </p>
-          <p className="mt-1 font-display text-xs uppercase tracking-[0.14em] text-[var(--teal-glow-60)] md:text-sm">
+          <p className="mt-3 font-display text-xs uppercase tracking-[0.14em] text-[var(--teal-glow-60)] sm:text-sm md:text-base">
             YOUR JOURNEY TO PRO STARTS HERE.
+          </p>
+          <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--teal-glow-60)] sm:text-xs">
+            Application deadline
+          </p>
+          <p className="mt-2 font-display text-lg font-semibold tracking-[0.06em] text-[#e8fff6] sm:text-xl md:text-2xl">
+            June 14, 2026
           </p>
         </div>
         <div>
@@ -88,10 +92,10 @@ export default function PathwaySteps() {
               className="object-cover object-[center_18%]"
             />
             <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,rgba(5,16,13,0)_0%,rgba(5,16,13,0.86)_60%,rgba(5,16,13,0.97)_100%)] px-6 pb-6 pt-14 md:px-9 md:pb-8">
-              <p className="font-display text-sm uppercase tracking-[0.18em] text-[var(--teal-glow-60)] md:text-base">
+              <p className="font-display text-base uppercase tracking-[0.18em] text-[var(--teal-glow-60)] md:text-lg">
                 Summer Transfer Window
               </p>
-              <p className="mt-1 text-sm text-[#d8ffee] md:text-base">
+              <p className="mt-2 text-base font-medium leading-snug text-[#d8ffee] md:text-lg lg:text-xl">
                 Opens: June 15, 2026 <span className="mx-2 text-[var(--brand-teal-soft)]">|</span>{" "}
                 Closes: August 31, 2026
               </p>

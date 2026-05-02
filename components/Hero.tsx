@@ -33,7 +33,7 @@ export default function Hero() {
 
       <div className="container relative text-center">
         <p className="section-kicker text-xs italic md:text-sm">
-          RISE ABOVE LIMITS…GO PRO
+          RISE ABOVE LIMITS…GO PRO WITH STRATOS
         </p>
         <h1 className="mt-5 font-display uppercase leading-[0.9] text-[64px] text-[var(--overlay-white-95)] md:text-[104px] xl:text-[132px]">
           GO PRO 2026
@@ -53,9 +53,9 @@ export default function Hero() {
           <button aria-label="Request early access" className="btn-primary" onClick={openLeadCapture}>
             Request Early Access
           </button>
-          <button aria-label="See pathway details" className="btn-secondary" onClick={openLeadCapture}>
+          <a href="#player-journey" aria-label="See pathway details" className="btn-secondary">
             Explore Pathway
-          </button>
+          </a>
         </div>
 
       </div>

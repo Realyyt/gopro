@@ -22,8 +22,8 @@ export default function Navbar() {
           className="btn-primary px-2.5 py-2 text-[9px] sm:px-5 sm:py-2.5 sm:text-[11px]"
           onClick={openLeadCapture}
         >
-          <span className="sm:hidden">Early access</span>
-          <span className="hidden sm:inline">Request early access</span>
+          <span className="sm:hidden">Get Started</span>
+          <span className="hidden sm:inline">Get Started</span>
         </button>
       </div>
     </nav>
