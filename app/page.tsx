@@ -6,7 +6,7 @@ import JoinTheCircle from "@/components/JoinTheCircle";
 import Navbar from "@/components/Navbar";
 import PathwaySteps from "@/components/PathwaySteps";
 import WhatIsStratos from "@/components/WhatIsStratos";
-
+//kk
 export default function HomePage() {
   return (
     <main className="bg-[#020606] text-[var(--overlay-white-92)]">
